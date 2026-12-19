@@ -299,6 +299,15 @@ on(
         itemSelector: '.portfolio-item'
       });
 
+      portfolioContainer.querySelectorAll('img').forEach((img) => {
+        if (!img.complete) {
+          img.addEventListener('load', () => {
+            portfolioIsotope.layout();
+            if (typeof AOS !== 'undefined') AOS.refresh();
+          }, { once: true });
+        }
+      });
+
       let portfolioFilters = select('#portfolio-flters li', true);
 
       on('click', '#portfolio-flters li', function(e) {
